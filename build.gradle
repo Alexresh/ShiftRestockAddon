@@ -8,6 +8,9 @@ group = project.maven_group
 
 repositories {
 	maven { url = 'https://jitpack.io' }
+	maven { url = "https://masa.dy.fi/maven/sakura-ryoko"
+		content {includeGroupAndSubgroups("fi.dy.masa")}
+	}
 }
 
 loom {
@@ -27,8 +30,10 @@ dependencies {
 	mappings loom.officialMojangMappings()
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	compileOnly "com.github.sakura-ryoko:tweakeroo:${project.tweakeroo_version}"
-	modImplementation "com.github.sakura-ryoko:malilib:${project.malilib_version}"
+	//compileOnly "com.github.sakura-ryoko:tweakeroo:${project.tweakeroo_version}"
+	//compileOnly "com.github.sakura-ryoko:malilib:${project.malilib_version}"
+	compileOnly "fi.dy.masa.tweakeroo:tweakeroo-fabric-${project.minecraft_version}:${project.tweakeroo_version}"
+	compileOnly "fi.dy.masa.malilib:malilib-fabric-${project.minecraft_version}:${project.malilib_version}"
 }
 
 processResources {
