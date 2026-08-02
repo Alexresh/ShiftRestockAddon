@@ -52,7 +52,7 @@ public class HandRestockAddonClient implements ClientModInitializer {
 		if (!player.containerMenu.getCarried().isEmpty()) {
 			mc.gameMode.handleInventoryMouseClick(
 					player.containerMenu.containerId,
-					36 + player.getInventory().selected,
+					36 + player.getInventory().getSelectedSlot(),
 					0,
 					ClickType.PICKUP,
 					player
@@ -65,7 +65,7 @@ public class HandRestockAddonClient implements ClientModInitializer {
 			return;
 		}
 
-		int selectedSlot = player.getInventory().selected;
+		int selectedSlot = player.getInventory().getSelectedSlot();
 		int currentSlotIndex = 36 + selectedSlot;
 		for (int i = 9; i <= 44; i++) {
 			if (i == currentSlotIndex) continue;
