@@ -10,7 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 
 public class HandRestockAddonClient implements ClientModInitializer {
@@ -50,11 +50,11 @@ public class HandRestockAddonClient implements ClientModInitializer {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.gameMode == null || mc.player == null) return;
 		if (!player.containerMenu.getCarried().isEmpty()) {
-			mc.gameMode.handleInventoryMouseClick(
+			mc.gameMode.handleContainerInput(
 					player.containerMenu.containerId,
 					36 + player.getInventory().getSelectedSlot(),
 					0,
-					ClickType.PICKUP,
+					ContainerInput.PICKUP,
 					player
 			);
 			return;
@@ -73,11 +73,11 @@ public class HandRestockAddonClient implements ClientModInitializer {
 			ItemStack slotStack = player.containerMenu.slots.get(i).getItem();
 
 			if (!slotStack.isEmpty() && ItemStack.isSameItemSameComponents(slotStack, currentStack)) {
-				mc.gameMode.handleInventoryMouseClick(
+				mc.gameMode.handleContainerInput(
 						player.containerMenu.containerId,
 						i,
 						0,
-						ClickType.QUICK_MOVE,
+						ContainerInput.QUICK_MOVE,
 						player
 				);
 				break;
