@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "ru.obabok.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "TweakerooConfigFixesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixins": [
+    "InventoryUtilsMixin"
+  ]
+}
